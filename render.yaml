@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: mediafetch
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: MAX_CONCURRENT_DOWNLOADS
+        value: "1"
+      - key: MAX_QUEUE_SIZE
+        value: "10"
+      - key: FFMPEG_THREADS
+        value: "2"
+      - key: MAX_FILE_SIZE_MB
+        value: "512"
+      - key: MAX_DURATION_SECONDS
+        value: "3600"
+      - key: JOB_FILE_TTL_SECONDS
+        value: "600"
+      - key: METADATA_CACHE_TTL_SECONDS
+        value: "300"
+      - key: DOWNLOAD_TIMEOUT_SECONDS
+        value: "300"
+      - key: EXTRACT_TIMEOUT_SECONDS
+        value: "45"
+      - key: RATE_LIMIT_ANALYZE_PER_MIN
+        value: "20"
+      - key: RATE_LIMIT_JOBS_PER_MIN
+        value: "12"
+      - key: RATE_LIMIT_DOWNLOAD_PER_MIN
+        value: "20"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
