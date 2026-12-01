@@ -1,35 +1,32 @@
-# MediaFetch
+# React + TypeScript + Vite
 
-Production-ready public media analyzer and downloader built with React + Vite + TypeScript and Python FastAPI, packaged as a single Docker Web Service for [Render.com](https://render.com).
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Features
+Currently, two official plugins are available:
 
-- Same-origin React + Vite frontend served directly by FastAPI (single `onrender.com` URL).
-- Modular platform adapters for publicly accessible links from YouTube, TikTok, Facebook, Instagram, Snapchat, and Pinterest.
-- Bounded background job queue (`POST /api/jobs`, `GET /api/jobs/{id}`, `DELETE /api/jobs/{id}`) with deduplication, cancellation, and progress tracking.
-- Lossless FFmpeg stream merging (configurable thread cap) and FFprobe output verification.
-- Strict domain allowlisting, SSRF/private-IP/redirect protection, sliding-window rate limiting, HMAC-signed short-lived download tokens, and automatic temporary file cleanup.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Local Development
+## React Compiler
 
-```bash
-# 1. Build frontend
-cd frontend
-npm install
-npm run build
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-# 2. Run backend (serves both API and compiled frontend on http://127.0.0.1:8000)
-cd ../backend
-python -m venv .venv
-# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
-pip install -r ../requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
 ```
 
-For hot-reloading frontend development, run `npm run dev` in `frontend/` (proxies `/api` and `/health` to `http://127.0.0.1:8000`).
-
-## Deploy to Render
-
-1. Push this repository to GitHub.
-2. In the Render dashboard, select **New +** -> **Blueprint** and connect your GitHub repository (`render.yaml` is detected automatically).
-3. Render builds the multi-stage `Dockerfile` (compiling the Vite frontend and installing FFmpeg/FFprobe + FastAPI) and exposes the complete app on your `https://<service>.onrender.com` URL with `/health` configured as the health check.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

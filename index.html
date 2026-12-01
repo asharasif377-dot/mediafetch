@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediaFetch — Download Your Favorite Videos</title>
+    <meta
+      name="description"
+      content="Analyze and download publicly accessible videos, audio tracks, and thumbnails from YouTube, TikTok, Facebook, Instagram, Snapchat, and Pinterest in original quality."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MediaFetch" />
+    <meta property="og:title" content="MediaFetch — Download Your Favorite Videos" />
+    <meta
+      property="og:description"
+      content="Fast, straightforward media analysis and downloads for publicly accessible videos, audio, and thumbnails in original resolution."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MediaFetch — Download Your Favorite Videos" />
+    <meta
+      name="twitter:description"
+      content="Analyze and download publicly accessible videos, audio tracks, and thumbnails in original quality."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("mediafetch-theme");
+          if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
