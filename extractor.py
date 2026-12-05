@@ -105,11 +105,12 @@ def _classify_ydl_error(err_msg: str) -> SecurityError:
             "This media is DRM-protected and cannot be downloaded.",
             status_code=403,
         )
-    if any(k in low for k in ("private", "login", "sign in", "authentication", "cookies", "members-only", "subscribers", "age-restricted", "not available in your country")):
+        if any(k in low for k in ("not a bot", "confirm you're not a bot", "confirm you’re not a bot", "too many requests", "http error 429", "rate-limit", "rate limit")):
         return SecurityError(
-            "PRIVATE_CONTENT",
-            "This content is private, restricted, or requires login. MediaFetch only supports publicly accessible media.",
-            status_code=403,
+            "PLATFORM_BLOCKED",
+            "The platform temporarily blocked this request from our cloud server IP (anti-bot or rate-limit check). Public servers like Render are often restricted by platforms such as YouTube; please try another public platform or run locally.",
+            status_code=503,
+            retryable=True,
         )
     if any(k in low for k in ("unavailable", "removed", "deleted", "does not exist", "404", "not found", "terminated")):
         return SecurityError(
